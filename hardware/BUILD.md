@@ -1,43 +1,34 @@
 # Build the Mega DIP flashing station
 
-## Scope and current status
+The Mega 2560 runs ArduinoISP and programs bare AVR chips over USB. Three LEDs
+show ready, error and programming activity. The P4 enclosure has been printed
+and fits this build, confirmed December 24, 2026.
 
-This is a USB-connected AVR ISP programmer built around an ELEGOO Mega 2560.
-The Mega runs ArduinoISP with a steady-green ready indication. A computer still
-selects the firmware and sends programming commands. The documented build is
-the USB-connected station with its sockets, status LEDs and enclosure.
+The fixture uses two **16-pin sockets**:
 
-The permanent fixture has two **16-pin sockets**:
+- **A:** top-aligned 8-pin ATtiny85; tested with programming and full readback.
+- **B:** top-aligned 14-pin ATtiny84A-family layout; not yet tested with a target.
 
-- **A:** top-aligned 8-pin ATtiny85. This socket has passed a real flash and
-  independent full-chip readback check. Related pin-compatible devices are
-  intended extensions, not individually verified support.
-- **B:** top-aligned 14-pin ATtiny84A-family layout. This socket has not yet been
-  tested with a target. Treat its wiring below as the recovered build netlist,
-  not a successful hardware test receipt.
-
-The two sockets share power and ISP signals. **Insert only one target, in one
-socket, at a time. Disconnect USB and any other supply before inserting,
-removing, rotating or moving a chip.** Neither socket is universal.
+The sockets share power and ISP signals. **Use one chip at a time. Disconnect
+USB before inserting, removing or moving a chip.**
 
 ## Parts
 
 | Part | Quantity | Notes |
 | --- | --- | --- |
-| ELEGOO Mega 2560 | 1 | Reserved as the station controller |
-| USB data cable for the Mega | 1 | Current power and computer connection |
+| ELEGOO Mega 2560 | 1 | Station controller |
+| USB data cable for the Mega | 1 | Power and computer connection |
 | DIP-16 socket, 7.62 mm row spacing | 2 | A holds DIP-8; B holds DIP-14, both top-aligned |
-| Perfboard and insulated hookup wire | As needed | P4 assumes a 50 x 70 mm board; confirm actual dimensions |
+| Perfboard and insulated hookup wire | As needed | 50 x 70 mm board for the P4 enclosure |
 | 100 nF ceramic capacitor, marked 104 | 2 | One across each socket's VCC/GND, close to the socket |
-| 10 uF electrolytic capacitor | 1 | Mega RESET (+) to GND (-); already permanently fitted on our build |
+| 10 uF electrolytic capacitor | 1 | Mega RESET (+) to GND (-) |
 | Green, red and yellow indicator LEDs | 1 each | Ready, error and programming |
-| LED series resistors | 3 | One per LED; installed values were not recorded. 1 kohm is a conservative suggested value for ordinary indicator LEDs, not an as-built measurement |
-| P4 enclosure base and lid | 1 each | Optional fit prototype; see [enclosure notes](enclosure/README.md) |
-| Plastic-thread enclosure screws | As needed | Nominal M2.5 x 6, M2 x 5 and M2 x 12; actual pilot/head/clearance fit remains unconfirmed |
+| LED series resistors | 3 | One per LED; 1 kohm suggested for ordinary indicators. The original build's resistor values were not recorded |
+| P4 enclosure base and lid | 1 each | [Print files and assembly](enclosure/README.md) |
+| Plastic-thread enclosure screws | As needed | Intended sizes: M2.5 x 6, M2 x 5 and M2 x 12; see the enclosure guide |
 
-No battery, charger, regulator, relay, SD card or external target supply is part
-of this fixture. Do not connect it to a complete powered product using this
-5 V bare-chip wiring.
+The sockets supply **5 V for compatible bare chips**. Do not connect an external
+supply or a complete powered product to this fixture.
 
 ## Orientation: chip pins are not socket contact numbers
 
@@ -104,11 +95,8 @@ to GND. The resistor may be on either side of its LED; it must be in series.
 | D8 | Red: error | D8 -> resistor -> LED anode; cathode -> GND |
 | D7 | Yellow: programming | D7 -> resistor -> LED anode; cathode -> GND |
 
-The steady-green firmware deliberately replaces the stock breathing animation.
-A steady green light is not target identification and does not prove the target
-is correctly inserted. Firmware byte verification likewise does not prove a
-finished application's physical behavior. Do not infer LED function from its
-left/right position in the illustrative enclosure preview.
+Green stays on when the programmer is ready. Check the target signature before
+writing; the ready LED does not identify the chip.
 
 ## Assembly and first power
 
@@ -118,8 +106,7 @@ left/right position in the illustrative enclosure preview.
 2. **Disconnect all power and remove all targets.** Install the sockets with
    their notches consistently oriented and label them A / 8 PIN and B / 14 PIN.
 3. Wire the netlist and both local 100 nF capacitors. Fit the indicator branches.
-   Verify the capacitor polarity on Mega RESET. Do not add unrecorded target
-   fuse settings or an automatic power switch.
+   Verify the capacitor polarity on Mega RESET.
 4. With a meter and the board unpowered, check every net end-to-end, adjacent
    contacts for shorts and 5V-to-GND for an unintended short. Check the actual
    soldered board, not only a diagram.
@@ -129,39 +116,25 @@ left/right position in the illustrative enclosure preview.
 6. Insert one known 5 V-compatible target in its correct, top-aligned socket.
    Connect USB and perform a read-only signature/fuse check using the matching
    target part definition. Stop if identification or wiring is unexpected.
-7. Only after identifying that chip and explicitly choosing to replace its
-   contents, program the intended application and verify it. Unplug USB before
+7. Program the intended application and verify it. Programming replaces the
+   existing application, so back up anything needed first. Unplug USB before
    removing the target.
 
-For the original ATtiny85, the verified identity is `1e930b`. Its configured
-application state was `lfuse=e2`, `hfuse=dd`, `efuse=ff`, `lock=ff`: nominal
-8 MHz internal clock, RESET/ISP retained and nominal 2.7 V brownout detection.
-Those are **recorded settings for that ATtiny85 application**, not universal
-settings to apply to every chip or to an ATtiny84A. Do not force signatures,
-disable verification or disable RESET/ISP to get past a failed check.
+## ATtiny85 reference settings
 
-## Enclosure and physical limits
+The tested ATtiny85 uses signature `1e930b`, `lfuse=e2`, `hfuse=dd`,
+`efuse=ff`, `lock=ff`: nominal 8 MHz internal clock, RESET/ISP retained and
+nominal 2.7 V brownout detection. These settings are specific to that ATtiny85
+application; do not copy them to an ATtiny84A or another target. Leave signature
+and write-verification checks enabled, and keep RESET/ISP enabled.
 
-Use [P4](enclosure/README.md), which supersedes P1-P3. It has no RESET access
-opening: the owner confirmed the earlier opening did not align with a button.
-Do not relocate or reintroduce a hole without an actual measurement.
+## Fit the enclosure
 
-Start with `Deck-check.stl` if a fit check is needed, then optionally
-`Mega-check.stl`. Both are test gauges, not installed components. Dry-fit
-unpowered and without a chip. Verify the real board, solder tails, wire routing,
-USB and DC connector clearance before closing the case. Do not force boards or
-pull them into line with screws.
+Use the [P4 print files and assembly guide](enclosure/README.md). P4 supersedes
+P1-P3 and has been printed and fitted to this station.
 
-The P4 model and STL geometry have been digitally checked, and a base/lid print
-was started on December 22, 2026. Print completion and physical fit are not
-confirmed. The model uses Arduino Mega Rev3e reference mechanics and several
-photo-derived perfboard assumptions, not a measured ELEGOO mechanical drawing.
-
-## Evidence boundaries
-
-- Steady-green Mega firmware was installed and byte-verified; the owner confirmed
-  the green indication looks correct.
-- Socket A passed an ATtiny85 write and full 8192-byte readback on December 22,
-  with the 512-byte EEPROM still blank and signature/fuses/lock unchanged.
-- Socket B and other target families are not yet hardware-verified.
-- No hardware was operated merely to prepare these repository documents.
+For a different board layout, use `Deck-check.stl` to check the socket and LED
+positions and `Mega-check.stl` to check the mounting holes and ports before
+printing the complete case. These are test gauges, not installed components.
+Dry-fit with USB disconnected and no chip in either socket. Route the wires
+clear of screw posts and the lid seam, and check USB access before closing.

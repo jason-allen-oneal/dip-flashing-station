@@ -10,8 +10,8 @@ Building requires the separately installed Arduino AVR core and its SPI library.
 
 ## Mechanical reference
 
-The enclosure uses mounting/connector coordinates measured from Arduino's [Mega 2560 Rev3 CAD files](https://content.arduino.cc/assets/MEGA2560_Rev3e.zip), linked from the [Mega 2560 hardware page](https://docs.arduino.cc/hardware/mega-2560/). Arduino CAD files themselves are not redistributed here. ELEGOO mechanical fit is not presumed identical to that reference.
+The enclosure uses mounting/connector coordinates measured from Arduino's [Mega 2560 Rev3 CAD files](https://content.arduino.cc/assets/MEGA2560_Rev3e.zip), linked from the [Mega 2560 hardware page](https://docs.arduino.cc/hardware/mega-2560/).
 
 ## Original project materials
 
-No project-wide open-source license has been selected for the original documentation, enclosure design, or validation helpers. Their inclusion does not relicense the third-party material above. Select appropriate software, hardware, and documentation licenses before presenting the project as open source.
+The original documentation, enclosure design, and validation helpers do not yet have a project-wide license. Third-party components retain their own licenses as noted above.

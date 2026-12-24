@@ -22,7 +22,7 @@ The commands below assume AVRDUDE 8 with its matching configuration is available
 
 ## 3. Read the ATtiny85 before writing
 
-These commands are **read-only**. They do not authorize a subsequent write. Run in Bash and enter the actual verified Mega path when prompted:
+Run these **read-only** commands in Bash, using the Mega serial path identified above:
 
 ```bash
 read -r -p 'Verified Mega serial path: ' PORT
@@ -42,8 +42,8 @@ ISP=(avrdude -N -p t85 -c stk500v1 -P "$PORT" -b 19200)
 Require a successful exit, signature `1e930b`, 8192 flash bytes, and 512 EEPROM bytes. Stop on connection errors, wrong signature, or unexpected state. Do not add `-F`, `-V`, or automatic retries.
 
 - A **factory-configured blank ATtiny85** has low/high/extended/lock bytes `62 df ff ff`, with all flash and EEPROM bytes `ff`.
-- Our existing 8 MHz lighting chip has `e2 dd ff ff`, **nonblank flash**, and blank EEPROM. It is not a factory chip, and its first-use setup must not be repeated.
-- `F_CPU=8000000UL` in an application build does not configure hardware clock fuses. Factory configuration is different. Fuse choices are application-specific; this repository has no automatic fuse writer.
+- The tested 8 MHz application uses `e2 dd ff ff`. A configured chip should retain its application-specific fuses when updating firmware.
+- `F_CPU=8000000UL` in an application build does not configure hardware clock fuses. Select fuses for the target application separately.
 
 Inspect the bytes with `od -An -tx1 "$READBACK/signature"` and the corresponding fuse files. Use `wc -c "$READBACK/flash" "$READBACK/eeprom"` for lengths. Merely recognizing the signature does not identify the installed application.
 
@@ -55,22 +55,22 @@ avr-objcopy -I ihex -O binary --gap-fill 0xff --pad-to 8192 \
 cmp "$READBACK/expected.bin" "$READBACK/flash"
 ```
 
-Use the actual trusted application file, not the literal placeholder. Keep readbacks private and outside the repository.
+Replace `known-current.hex` with the expected application image. Keep readbacks outside the repository.
 
 ## 4. Flash only a known, replaceable application
 
-This step **erases/replaces the target application**. A normal chip erase can also erase EEPROM; retain a backup and stop for an explicit preservation plan if EEPROM contains data you need. Do not use this on an unknown or locked target. Confirm the same chip, port, expected fuse state, and correct chip/clock application build before proceeding.
+This step **replaces the target application**. Normal chip erase can also erase EEPROM. Back up any data you need and choose an EEPROM-preserving procedure before writing if necessary. Check the chip, port, fuse state, and application build before proceeding.
 
-For a separately approved **ATtiny85 flash-only** update, in the same Bash session, with the actual application named `project.hex`:
+For an **ATtiny85 flash-only** update, continue in the same Bash session with the application named `project.hex`:
 
 ```bash
 "${ISP[@]}" -U flash:w:project.hex:i && \
   "${ISP[@]}" -U flash:v:project.hex:i
 ```
 
-Leave fuses and lock settings unchanged. No target HEX is supplied here: the programmer's Mega HEX is **not** an ATtiny application. If any command fails after writing begins, stop and inspect the result rather than blindly repeating it.
+Leave fuses and lock settings unchanged. Use an application compiled for the target chip and clock; the Mega programmer image belongs on the Mega. If a write fails, inspect the result before retrying.
 
-Repeat step 3 in a **new** readback directory after the write. Compare all 8192 flash bytes against the new application and confirm signature, fuses, lock byte, and EEPROM state against the preflight. Matching bytes verify installation, not the application's physical behavior.
+Repeat step 3 in a **new** readback directory after the write. Compare all 8192 flash bytes against the new application and confirm signature, fuses, lock byte, and EEPROM state against the preflight. Then test the application in its intended circuit.
 
 Unplug USB before removing or swapping a chip. Never populate both sockets.
 
@@ -78,9 +78,9 @@ Unplug USB before removing or swapping a chip. Never populate both sockets.
 
 Normal target use does not require reloading ArduinoISP. Build the patched sketch in [firmware/](../firmware/README.md) first; the original upstream sketch restores a breathing LED.
 
-For the initial build, install and verify the Mega sketch with both sockets empty **before** fitting the 10 uF RESET capacitor. For the existing station with that capacitor soldered in place, bootloader auto-reset may not work. Its prior update used a supervised manual RESET press at upload start, exact USB identity/image checks, Mega `wiring`/115200 settings, and verification. Do not remove soldered components or start repeated uploads as a generic troubleshooting step.
+Install and verify the Mega sketch with both sockets empty **before** fitting the 10 uF RESET capacitor. If the capacitor is already soldered in place, auto-reset may fail; a manual RESET press at upload start can open the bootloader window. Use the Mega `wiring`/115200 settings, and stop to investigate if upload or verification fails.
 
-For an **initial Mega setup only**, after compiling the patched sketch using the firmware guide, with the same Bash `BUILD` directory still present, both sockets empty, no target wiring, and no RESET capacitor yet:
+For initial setup, compile the patched sketch using the firmware guide, then upload it with the same Bash `BUILD` directory still present. Leave the target wiring and RESET capacitor disconnected:
 
 ```bash
 read -r -p 'Verified Mega serial path: ' PORT
@@ -90,7 +90,7 @@ arduino-cli upload \
   firmware/ArduinoISP
 ```
 
-This replaces the **Mega's** sketch. Require upload and verification success before unplugging USB and adding the fixture wiring and RESET capacitor. This is not needed for each new target chip and is not an unattended update procedure for the existing soldered station.
+After upload and verification succeed, unplug USB and add the fixture wiring and RESET capacitor. ArduinoISP stays on the Mega between target programming sessions.
 
 ## References
 

@@ -1,31 +1,26 @@
-# Build and verification status
+# Build and test results
 
-Last reconciled: 2026-12-24. Historical hardware checks are distinguished from offline repository checks; preparing this repository did not flash, reset, or operate the station.
+## Hardware
 
-## Confirmed on hardware
+- **Mega firmware:** Steady-green ArduinoISP installed on December 22, 2026; all 4764 flash bytes verified twice.
+- **Socket A / ATtiny85:** Programming and a separate full 8192-byte flash comparison passed. Signature `1e930b`, fuse/lock bytes `e2 dd ff ff`, and the blank 512-byte EEPROM were unchanged.
+- **Application update:** A subsequent ATtiny85 firmware update on December 23 passed the same full readback and fuse/EEPROM checks.
+- **P4 enclosure:** Printed and confirmed to fit the assembled station by the builder on December 24, 2026.
 
-- **2026-12-22:** Two DIP-16 sockets and status LEDs soldered for the Mega programmer. Mega RESET suppression capacitor is permanent.
-- **2026-12-22:** Steady-green ArduinoISP installed on the Mega. All 4764 flash bytes verified twice. Green indicator appearance confirmed by the builder. Steady illumination is not a watchdog or proof that the firmware remains responsive.
-- **2026-12-22:** Permanent socket A detected the ATtiny85 and reflashed the existing Rainbow Meteor V5 application. A separate readback matched all 8192 flash bytes. Signature `1e930b`, fuse/lock bytes `e2 dd ff ff`, and blank 512-byte EEPROM were unchanged.
-- **2026-12-23:** A later Rainbow Meteor V6 update through the Mega passed full readback and unchanged fuse/EEPROM checks. Application code and images belong to the separate lighting project and are not included here.
+Socket B and other AVR variants have not yet been programming-tested.
 
-## Enclosure
+## Firmware build
 
-- P4 supersedes P1-P3. It uses the corrected 33.7 mm outer LED span and has no assumed RESET access hole.
-- SCAD and exported STLs have digital mesh, dimension, mounting, connector, and opening checks.
-- A P4 base/lid print was started on 2026-12-22. No completion or actual fit receipt was found. Do not interpret a slicer result or design rendering as a completed physical assembly.
-- ELEGOO mounting alignment, perfboard dimensions, solder clearance, fastener fit, LED alignment, and cable access still require checks on the actual unpowered build.
+The patched sketch builds for `arduino:avr:mega:cpu=atmega2560` and reproduces the installed image:
 
-## Offline checks for this repository
+```text
+SHA-256: 893efd570e1f5b75f1c8fe842aaad440578755dc307a3094c020c8623b693100
+Flash:   4764 bytes
+RAM:     476 bytes
+```
 
-- Patched ArduinoISP compiled for `arduino:avr:mega:cpu=atmega2560`; resulting HEX matches the recorded installed-image SHA-256 `893efd570e1f5b75f1c8fe842aaad440578755dc307a3094c020c8623b693100`.
-- Enclosure validation passed with its local mesh helper, including invocation from outside the repository. See the enclosure README for its command and dependency.
-- A source build and a geometric validator do not establish target programming reliability, electrical safety, or enclosure fit.
+See the [firmware instructions](../firmware/README.md) for toolchain versions and build commands.
 
-## Remaining physical checks
+## Enclosure geometry
 
-1. Confirm P4 print outcome and dry-fit the unpowered assembly without forcing boards or wires.
-2. Verify socket B continuity and then perform a separately authorized read/program/verify test with the exact compatible target.
-3. Verify any additional intended AVR variant before listing it as tested support.
-
-The owner explicitly removed the screen requirement on 2026-12-24. A display, SD module, and standalone menu are not a backlog for this station.
+The STL validator passes checks for closed mesh edges, dimensions, mounting features, connector reliefs, and socket/LED openings. See the [enclosure guide](../hardware/enclosure/README.md#mesh-validation) to run it.

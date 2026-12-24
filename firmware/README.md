@@ -2,7 +2,7 @@
 
 `ArduinoISP/ArduinoISP.ino` is the station's steady-green version of ArduinoISP.
 It serves a computer running AVRDUDE over serial at **19200 baud**, using
-`stk500v1`. This firmware is for the current USB-connected Mega ISP station.
+`stk500v1`.
 
 ## What changed
 
@@ -18,7 +18,7 @@ The untouched original sketch and its BSD 3-Clause notice are retained under
 that original to `ArduinoISP/ArduinoISP.ino`. The active sketch keeps the
 original copyright header and adjacent license.
 
-## Build without touching hardware
+## Build
 
 From the repository root, with Arduino CLI on `PATH` and the Arduino AVR Boards
 core installed:
@@ -34,9 +34,11 @@ arduino-cli compile \
 sha256sum "$BUILD/ArduinoISP.ino.hex"
 ```
 
-Core installation downloads the toolchain if needed. The compile command does
-not select a serial port or upload to a board. Its temporary directory contains
-local build output, not source; remove it when no longer needed.
+Core installation downloads the toolchain if needed. Build output is written
+to `$BUILD`.
+
+For first-time setup, [upload the compiled sketch to the Mega](../docs/PROGRAMMING.md#updating-the-stations-mega-firmware)
+before fitting the RESET capacitor.
 
 ### Verified build
 
@@ -49,7 +51,7 @@ The repository sketch was compiled offline on December 24, 2026 with:
 
 Result: **4764 flash bytes and 476 bytes of static RAM**, with an exact Intel HEX
 file match to the image installed and read-verified on the station on December
-22, 2026. No hardware was opened or written during this repository verification.
+22, 2026.
 
 Expected HEX SHA-256:
 
@@ -58,8 +60,7 @@ Expected HEX SHA-256:
 ```
 
 Exact matches require the same source and toolchain; other core/toolchain
-versions may produce different bytes. No HEX, ELF, object files, or bootloader
-images are distributed in this repository.
+versions may produce different bytes.
 
 ## Source provenance
 
@@ -69,10 +70,8 @@ images are distributed in this repository.
 - Steady-green source SHA-256: `fac353593492e7bffd328230298f8335ce044eb5e29a9a000251bd998c3d905e`.
 - Patch SHA-256: `98c6987a44852b0af07c8795c1fbe6652e0058772d75e415c6b456db6d71446e`.
 
-The copied original is the preserved bench source, not a claim that upstream's
-current main branch is byte-identical. Reapplying `steady-green.patch` from this
-directory to an untouched copy of `upstream/ArduinoISP` reproduces the active
-sketch.
+`upstream/ArduinoISP` contains the exact source used for this build. Applying
+`steady-green.patch` to a copy of that source reproduces the active sketch.
 
 ArduinoISP's BSD notice does not relicense its dependencies. Builds also link
 Arduino AVR core code (LGPL-2.1-or-later) and SPI library code (GPL-2.0 or

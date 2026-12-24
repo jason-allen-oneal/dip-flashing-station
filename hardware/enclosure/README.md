@@ -1,43 +1,130 @@
-# AVR ISP / Mega 2560 - P4 fit prototype - measured outer LED edges; replaces P3
-All dimensions in millimetres. No printer-specific G-code is included.
+# Mega DIP station enclosure - P4
 
-## Status
-P4 supersedes P1-P3. A base-and-lid print was started on December 22, 2026.
-Completion, assembly and physical fit have not been confirmed in the project records.
-The files remain a fit prototype, not a proven production enclosure.
-The model was checked digitally, not against the physical ELEGOO or wired stack.
+The P4 base and lid have been printed and fit the assembled station, confirmed
+December 24, 2026. P4 supersedes P1-P3. All dimensions below are in millimetres.
 
-## Which file first?
-1. Deck-check.stl (about 9 min): 1 mm flat template. With USB disconnected and chips out, lay over the green board, two long holes toward the sockets, three LED openings offset to the left as viewed from above. Confirm corner hole alignment, access to both sockets and clearance for all LEDs. Don't force bent LEDs or use fasteners to pull the PCB into line.
-2. Mega-check.stl (about 40 min, optional): low-material skeleton of the six posts and connector wall. Place the unpowered Mega on it. All six holes must align without flex. Dry-fit the unpowered USB cable and check DC access. The two gauges are tests, NOT installed parts.
-3. Base.stl and Lid.stl are the complete case. Use 100% scale, as exported (floor down; outer lid face down), nominal 0.20 mm layers, 0.4 nozzle, three walls, no supports. Separate offline Adventurer 5M PLA slices: base 1h17 / 32.89 g, lid approximately 47 min. Times depend on profile. Lightly fill recessed labels after printing for the contrast illustrated in Preview.png. LED colors and components in preview are illustrative only. Ports.png looks from the cable end, reversing left/right.
+![P4 enclosure preview](Preview.png)
+
+## Files
+
+| File | Use |
+| --- | --- |
+| `Base.stl` | Lower case, Mega mounting posts and cable openings |
+| `Lid.stl` | Upper case with socket and LED openings |
+| `Deck-check.stl` | 1 mm template for checking a different perfboard layout |
+| `Mega-check.stl` | Low-material mounting-hole and connector gauge |
+| `Mega-ISP.scad` | Editable OpenSCAD source |
+| `Ports.png` | Cable-end view; left/right are reversed from the top view |
+
+## Printing
+
+Print the supplied STLs at **100% scale**, with the base floor down and the
+lid's outer face down. Use 0.20 mm layers, a 0.4 mm nozzle, three walls and no
+supports. Lightly fill the recessed labels after printing for the contrast
+shown in the preview.
+
+Reference PLA slices for an Adventurer 5M estimated about 1h17 for the base
+(32.89 g) and 47 minutes for the lid. The optional deck template takes about
+9 minutes; the Mega gauge about 40 minutes. Times vary with your profile.
+
+If your board or component positions differ, print the small gauges first:
+
+1. Lay `Deck-check.stl` over the unpowered perfboard with the two long openings
+   over the sockets. Check the four board holes, socket access and LED positions.
+2. Seat the unpowered Mega on `Mega-check.stl`. Check all six mounting holes,
+   USB plug clearance and DC-jack access.
+3. Adjust the source dimensions where needed, then export the base and lid.
 
 ## Assembly
-Use the same orientation as the user's photo: sockets nearest you, cable end away, power jack left, USB-B right. Print, test and assemble unpowered.
-- Seat the Mega without pinching wires. Six 4.6 mm seating lands, 6 mm above the 2.4 mm floor. 2.1 mm blind pilots (6.4 deep) intended for short M2.5 x 6 plastic-thread screws with small heads through nominal 1.6 mm PCB. Use only accessible holes with head clearance; do not press on headers or components.
-- Attach the green board behind the lid from the underside of the PCB; LEDs and sockets face out. Four 1.7 mm pilots, 4.8 deep. Nominal M2 x 5 screws for plastic through 1.6 mm PCB. Leave slack to lift lid. Do not pull on soldered joints. Use the individual DIP openings; notch end toward the arrows. One chip at a time; unplug before swapping.
-- Check the lower green wire, solder tails, headers and loose wire loops. Keep metal away from exposed pads. Lid must seat freely. Four external screw tabs, 2.45 mm through holes and 1.7 mm pilots 8 deep: nominal M2 x 12 plastic-thread screws. Hardware and pilot fit are starting points only. Hand-tighten, no countersunk heads. Do not connect power just to test the cutouts.
 
-## Datum, sources and assumptions
-60 wide x 105 long clear rectangular cavity inside 2 mm walls, excluding the mounting posts. Body 64 x 109 x 30; 70 wide across the four screw tabs. External connector protrusions and screw heads excluded. 15.5 from Mega underside to green PCB upper surface; 3.7 gap from there to underside of 2.4 lid. If stack changes adjust stack in Mega-ISP.scad, not the in-plane dimensions.
-- Arduino reference: https://docs.arduino.cc/hardware/mega-2560/ > CAD Files, MEGA2560_Rev3e.brd (also https://content.arduino.cc/assets/MEGA2560_Rev3e.zip). Measured outline 101.60 x 53.34; holes 3.2. Rounded PCB-origin offsets <0.03. The ELEGOO is a compatible board, not a confirmed identical mechanical drawing.
-- Case XY from lower left of rectangular body, ignoring screw tabs, X right/Y toward plugs. Post axes (7.87,91.33), (56.13,90.06), (7.87,8.78), (56.13,15.13), (12.95,39.26), (40.89,39.26). Z from underside. USB-B cut X35.63-51.23; barrel X7.30-19.70. Both Z9-23.2, open at the base rim for drop-in fit. Nominal PCB top Z10. Upper lid area is solid.
-- Photo-based estimates, NOT factory dimensions: 50 x 70 perfboard, 46 x 66 corner-hole spacing; nominal board starts 10 from inside socket-end wall. Socket length is not measured; the bottom of the opening is provisionally 3 above the board edge. Check actual solder and wire clearances; the model does not include the wire runs.
-- All horizontal measurements below reference the green board right edge, looking down at the sockets with ports away from you. Socket left edges 41 and 20.2 from right, bodies 10.7 wide, tops 25.5 above the board bottom. Separate 11.7 x 23 openings, 0.5 clearance on each side and at the top. Solid 9.1 between sockets.
-- LED group runs from 43.2 to 9.5 from right (33.7 total; replaces earlier 32 estimate). Three equal rounded 6.233 x 7 openings, two 7.5 solid separators. Vertical extent 15 to 22 above socket bodies, or 40.5 to 47.5 from green board bottom. Check the 1 mm template first: uneven LED positions and physical fit are not confirmed.
-- Edit in OpenSCAD. Set part to base, lid, gauge or deckcheck to export; assembly and exploded show illustrative components only. Example:
-  openscad --export-format binstl -D 'part="lid"' -o Lid.stl Mega-ISP.scad
+Orient the case with sockets nearest you and the cable end away: power jack
+left, USB-B right. Disconnect USB and remove chips while assembling.
 
-## Recheck the exported meshes
-The existing mesh validator is included with its local helper functions. It checks
-the committed STLs, not whether a newly edited SCAD model matches those exports.
-Python 3 and NumPy are required. From any working directory:
+1. Seat the Mega on the six mounting posts without pinching wires. The 4.6 mm
+   seating lands are 6 mm above the 2.4 mm floor. The 2.1 mm blind pilots are
+   6.4 mm deep, intended for **M2.5 x 6 plastic-thread screws** through a nominal
+   1.6 mm PCB. Use small heads and accessible holes clear of components.
+2. Attach the perfboard behind the lid, with LEDs and sockets facing out. The
+   four 1.7 mm pilots are 4.8 mm deep, intended for **M2 x 5 plastic-thread
+   screws** through a nominal 1.6 mm PCB. Keep the socket notch ends toward the
+   lid arrows and leave enough wire slack to lift the lid.
+3. Route wires clear of headers, solder tails, screw posts and the lid seam.
+   The lid should seat freely; do not use screws to pull boards into alignment.
+4. The four external tabs are designed for **M2 x 12 plastic-thread screws**.
+   Lid holes are 2.45 mm; base pilots are 1.7 mm and 8 mm deep. Check screw
+   length and head clearance, then hand-tighten. Use flat-bottomed heads, not
+   countersunk screws.
+
+## Dimensions and layout
+
+| Feature | Dimension |
+| --- | --- |
+| Clear cavity, excluding mounting posts | 60 x 105 |
+| Body, excluding screws and connectors | 64 x 109 x 30 |
+| Width across external tabs | 70 |
+| Walls | 2 |
+| Floor and lid panel | 2.4 each |
+| Mega underside to perfboard top | 15.5 |
+| Perfboard top to lid underside | 3.7 |
+| Perfboard | 50 x 70 |
+| Perfboard mounting-hole spacing | 46 x 66 |
+
+The perfboard begins 10 mm from the inside socket-end wall. Adjust `stack` in
+`Mega-ISP.scad` if you change the vertical board spacing. Adjust `board`, `pitch`
+and the socket/LED parameters for a different perfboard layout.
+
+### Socket and LED positions
+
+Looking down with the ports away from you, measure horizontal positions
+leftward from the perfboard's right edge:
+
+- Socket left edges: 41 and 20.2 from the right edge. Socket bodies are 10.7
+  wide, with their tops 25.5 above the board bottom.
+- Socket openings: 11.7 x 23, with 0.5 clearance at each side and the top.
+  A solid 9.1 mm web separates them. The bottom of each opening is 3 mm above
+  the board bottom.
+- LED row: left edge 43.2 and right edge 9.5 from the board right edge, giving
+  a 33.7 mm span. Three rounded 6.233 x 7 openings have two 7.5 mm separators.
+  The row extends 40.5-47.5 above the board bottom, or 15-22 above the socket
+  tops.
+
+### Mega mounting and ports
+
+The model uses the Arduino Mega Rev3e reference board outline, 101.60 x 53.34,
+with 3.2 mm mounting holes. Reference CAD: [Arduino Mega 2560](https://docs.arduino.cc/hardware/mega-2560/),
+[MEGA2560 Rev3e download](https://content.arduino.cc/assets/MEGA2560_Rev3e.zip).
+
+Case XY coordinates start at the lower-left corner of the rectangular body,
+excluding screw tabs; X points right and Y toward the ports. Z starts at the
+underside. Rounded PCB-origin offsets are below 0.03 mm.
+
+- Post axes: (7.87, 91.33), (56.13, 90.06), (7.87, 8.78), (56.13, 15.13),
+  (12.95, 39.26), (40.89, 39.26).
+- USB-B opening: X35.63-51.23; barrel opening: X7.30-19.70. Both run from
+  Z9 to Z23.2 and open at the base rim for drop-in assembly.
+- Nominal Mega PCB top: Z10. Lid seam: Z23.2.
+
+## Editing and exporting
+
+Set `part` to `base`, `lid`, `gauge` or `deckcheck` in OpenSCAD. The `assembly`
+and `exploded` views show the arrangement and illustrative component shapes.
+For example:
+
+```sh
+openscad --export-format binstl -D 'part="lid"' -o Lid.stl Mega-ISP.scad
+```
+
+Re-export the affected STLs after changing the source.
+
+## Mesh validation
+
+The validator checks the exported STLs for closed mesh edges, dimensions,
+mounting features, connector reliefs and socket/LED windows. It requires
+Python 3 and NumPy; `requirements.txt` lists the dependency. Run it from any
+working directory:
 
 ```sh
 python3 /path/to/dip-flashing-station/hardware/enclosure/validate.py
 ```
 
-For a local environment, install `requirements.txt` using your normal Python
-virtual-environment workflow. No printer or connected board is needed for these
-checks. The validator checks closed mesh edges, dimensions, mounting features,
-connector reliefs and socket/LED windows. Passing it does not confirm physical fit.
+Check modified layouts with the gauges before final assembly.
