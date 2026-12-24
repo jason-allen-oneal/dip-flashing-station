@@ -1,0 +1,16 @@
+# Local build products and hardware readbacks are not source.
+build/
+.build/
+__pycache__/
+*.py[cod]
+.venv/
+*.elf
+*.o
+*.hex
+*.bin
+*.gcode
+*.3mf
+readback*/
+.env
+.env.*
+!.env.example

@@ -1,0 +1,56 @@
+--- a/ArduinoISP/ArduinoISP.ino
++++ b/ArduinoISP/ArduinoISP.ino
+@@ -35,7 +35,7 @@
+ // and target) at 3V3.
+ //
+ // Put an LED (with resistor) on the following pins:
+-// 9: Heartbeat   - shows the programmer is running
++// 9: Steady green after startup (not a liveness indicator)
+ // 8: Error       - Lights up if something goes wrong (use red if that makes sense)
+ // 7: Programming - In communication with the target
+ //
+@@ -234,7 +234,7 @@
+   pinMode(LED_ERR, OUTPUT);
+   pulse(LED_ERR, 2);
+   pinMode(LED_HB, OUTPUT);
+-  pulse(LED_HB, 2);
++  digitalWrite(LED_HB, HIGH);
+ }
+ 
+ int ISPError = 0;
+@@ -262,26 +262,6 @@
+ 
+ parameter param;
+ 
+-// this provides a heartbeat on pin 9, so you can tell the software is running.
+-uint8_t hbval = 128;
+-int8_t hbdelta = 8;
+-void heartbeat() {
+-  static unsigned long last_time = 0;
+-  unsigned long now = millis();
+-  if ((now - last_time) < 40) {
+-    return;
+-  }
+-  last_time = now;
+-  if (hbval > 192) {
+-    hbdelta = -hbdelta;
+-  }
+-  if (hbval < 32) {
+-    hbdelta = -hbdelta;
+-  }
+-  hbval += hbdelta;
+-  analogWrite(LED_HB, hbval);
+-}
+-
+ static bool rst_active_high;
+ 
+ void reset_target(bool reset) {
+@@ -302,8 +282,6 @@
+     digitalWrite(LED_ERR, LOW);
+   }
+ 
+-  // light the heartbeat LED
+-  heartbeat();
+   if (SERIAL.available()) {
+     avrisp();
+   }
