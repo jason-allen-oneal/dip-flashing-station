@@ -2,7 +2,8 @@
 
 The Mega 2560 runs ArduinoISP and programs bare AVR chips over USB. Three LEDs
 show ready, error and programming activity. The P4 enclosure has been printed
-and fits this build, confirmed December 24, 2026.
+and fits this build, confirmed December 24, 2026. The P5 replacement retains that
+electronics layout and changes the case closure to four KM3 x 8 screws.
 
 The fixture uses two **16-pin sockets**:
 
@@ -24,8 +25,9 @@ USB before inserting, removing or moving a chip.**
 | 10 uF electrolytic capacitor | 1 | Mega RESET (+) to GND (-) |
 | Green, red and yellow indicator LEDs | 1 each | Ready, error and programming |
 | LED series resistors | 3 | One per LED; 1 kohm suggested for ordinary indicators. The original build's resistor values were not recorded |
-| P4 enclosure base and lid | 1 each | [Print files and assembly](enclosure/README.md) |
-| Plastic-thread enclosure screws | As needed | Intended sizes: M2.5 x 6, M2 x 5 and M2 x 12; see the enclosure guide |
+| P5 enclosure base and lid | 1 each | [Print files and assembly](enclosure/p5/README.md) |
+| KM3 x 8 countersunk screws | 4 | P5 case closure; direct plastic pilots, no nuts or inserts |
+| Existing internal board screws | As fitted | Unchanged M2.5 x 6 Mega / M2 x 5 perfboard mounting; see the enclosure guide |
 
 The sockets supply **5 V for compatible bare chips**. Do not connect an external
 supply or a complete powered product to this fixture.
@@ -130,8 +132,9 @@ and write-verification checks enabled, and keep RESET/ISP enabled.
 
 ## Fit the enclosure
 
-Use the [P4 print files and assembly guide](enclosure/README.md). P4 supersedes
-P1-P3 and has been printed and fitted to this station.
+Use the [P5 print files and assembly guide](enclosure/p5/README.md) for the four
+KM3 x 8 case screws. P4 remains the preserved physical-fit reference; use both
+P5 halves together. P5 actual screw fit remains to be checked after printing.
 
 For a different board layout, use `Deck-check.stl` to check the socket and LED
 positions and `Mega-check.stl` to check the mounting holes and ports before

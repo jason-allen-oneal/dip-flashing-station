@@ -1,5 +1,8 @@
 # Mega DIP station enclosure - P4
 
+**Historical fit reference. For the KM3 x 8 replacement, use the
+[P5 base, lid and assembly guide](p5/README.md).** Do not mix P4 and P5 halves.
+
 The P4 base and lid have been printed and fit the assembled station, confirmed
 December 24, 2026. P4 supersedes P1-P3. All dimensions below are in millimetres.
 
